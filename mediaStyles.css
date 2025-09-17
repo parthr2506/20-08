@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font: 1.5rem, "Times New Roman";
+    min-height: 100vh;
+    background-image: radial-gradient(white, #475569);
+    display: flex;
+    flex-direction: column;
+
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto
+}
+
+
+header,
+footer {
+    position: static;
+    background-color: #1E293B;
+    color: antiquewhite;
+    text-align: center;
+}
+
+header {
+    top: 0;
+}
+
+nav {
+    background-color: rgb(249, 246, 246);
+    padding: 0.5rem;
+    border-bottom: 2px solid rgba(18, 16, 16, 0.957);
+    font-weight: bolder;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+nav a,
+a:visited {
+    color: #484949ed;
+}
+
+nav a:focus,
+nav a:hover {
+    color: hsla(0, 0%, 20%, 0.02);
+}
+
+footer {
+    bottom: 0;
+}
+
+main {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    gap: 1.5rem;
+}
+
+/* 
+p {
+    column-count: 1;
+    text-align: left;
+    padding: 0.1rem;
+} */
+
+.card {
+    scroll-margin-top: 8rem;
+    width: min(100%, 350px);
+    background-color: #f1f6ff;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card figure {
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.card img {
+    border: 5px double #333;
+    border-radius: 50%;
+
+}
+
+.card figcaption {
+    font-weight: bolder;
+    font-size: 2rem;
+    margin: 1rem;
+    text-align: center;
+}
+
+@media screen and (min-width:576px) {
+    main {
+        justify-content: center;
+        flex-flow: row wrap;
+    }
+
+    .card {
+        width: min(100%, 400px);
+    }
+
+    .card:last-child {
+        order: -1
+    }
+
+}
+
+@media screen and (min-width:768px) {
+    nav {
+        display: none;
+    }
+
+    .card {
+        min-width: min(100%, 325px);
+    }
+
+    .card figure {
+        flex-flow: column-reverse;
+
+    }
+
+    .card p {
+        margin-top: 1rem;
+    }
+}
+
+@media screen and (min-width:992px) {
+    .card {
+        width: min(100%, 400px);
+    }
+
+    .card:nth-child(2) {
+        order: -1
+    }
+}
+
+@media screen and (min-width:1200px) {
+    .card {
+        width: min(calc(33%-1), 500px);
+    }
+}
